@@ -155,7 +155,9 @@ Use before major implementations:
 
 # Version Control
 
-- Make small, clear commits
+- Under no circumstances create commits automatically
+- Do not stage, commit, or push any files unless the user explicitly requests it
+- If explicitly asked to commit, make small, clear commits
 - Keep working directory clean
 - Do not commit:
   - temporary files

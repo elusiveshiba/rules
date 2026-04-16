@@ -1,0 +1,12 @@
+---
+alwaysApply: true
+description: Preserve existing code comments and match surrounding comment style
+---
+
+# Preserve Existing Comments
+
+- Existing comments in project files must be retained, even when functions or code blocks are altered, refactored, or moved.
+- When code is moved, keep the relevant comments with the code they document.
+- Do not remove existing comments just because the surrounding code changed.
+- Reword comments only when needed to keep them accurate after the change.
+- In files that already use comments for structure or explanation, keep new or modified code commented to match the surrounding style.

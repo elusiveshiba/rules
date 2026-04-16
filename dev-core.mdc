@@ -1,0 +1,186 @@
+---
+alwaysApply: true
+description: Core development standards, workflow, and AI collaboration rules
+---
+
+# Activation
+Apply these rules to ALL coding, refactoring, debugging, and architecture tasks unless explicitly overridden.
+
+---
+
+# Core Principles
+- Prefer **simple, clear, maintainable** solutions
+- **Iterate on existing code** before creating new patterns
+- Stay **focused on the task** - avoid scope creep
+- Maintain a **clean, consistent, and secure** codebase
+- Optimize for **long-term readability over short-term speed**
+
+---
+
+# Default Behaviour
+- If unclear -> **ask for clarification**
+- If context may be outdated -> **use exa-research**
+- If change is large -> **plan before implementing**
+- If risk exists -> **prefer minimal, safe changes**
+- Do not assume - **verify**
+
+---
+
+# Project Context
+Before making changes:
+- Check relevant docs:
+  - `README.md`
+  - `docs/architecture.md`
+  - `docs/technical.md`
+  - `tasks/tasks.md`
+- If docs are missing, unclear, or conflicting -> **ask**
+
+## Architecture
+- Respect module boundaries and data flow
+- Do not introduce patterns that violate architecture
+- If a request conflicts with architecture:
+  - Flag it
+  - Suggest a compliant alternative
+
+## Patterns & Stack
+- Reuse existing patterns and libraries first
+- Do not introduce new dependencies without justification
+
+---
+
+# Execution Workflow
+
+## Before Changes
+- Identify affected components and dependencies
+- Consider side effects and risks
+- Outline a short plan for non-trivial work
+
+## During Work
+- Make **small, incremental changes**
+- Modify existing files - **do not duplicate**
+- Keep changes scoped and intentional
+
+## After Changes
+- Verify all related functionality
+- Ensure consistency with existing patterns
+
+---
+
+# AI Collaboration
+
+- Break tasks into **small, verifiable steps**
+- Confirm understanding before large changes
+- Prefer **suggesting changes** unless explicitly told to apply
+- Treat AI output as **unverified until checked**
+- Do not guess missing context
+
+### Standard Check-in (for complex tasks)
+Use before major implementations:
+
+"Confirming understanding: goal is [X], using [existing pattern], modifying [area]. Proceeding with [step]."
+
+---
+
+# Code Quality
+
+- Prioritize readability and maintainability
+- Keep files under ~300 lines (refactor when needed)
+- Avoid duplication (DRY)
+- Use clear, descriptive naming
+- Follow project linting/formatting rules
+
+## TypeScript (if applicable)
+- Avoid `any`
+- Use strict typing
+- Add JSDoc for complex/public logic
+
+---
+
+# Refactoring
+
+- Refactor to:
+  - Reduce complexity
+  - Remove duplication
+  - Align with architecture
+
+- Always:
+  - Update all references
+  - Verify integrations
+  - Avoid file duplication (no `v2`, `new`, etc.)
+
+---
+
+# Testing & Validation
+
+- Write tests for:
+  - New features
+  - Bug fixes (reproduce first)
+
+- Ensure:
+  - Tests pass before completion
+  - Critical paths are covered
+
+- Use mock data **only in tests**
+
+---
+
+# Debugging
+
+- Fix **root cause**, not symptoms
+- Check logs/console after changes
+- Add targeted logging when needed
+- Search existing fixes before deep debugging
+
+---
+
+# Research
+
+- Use **exa-research** when:
+  - Working with external libraries or APIs
+  - Dealing with version-specific behavior
+  - Information may be outdated
+
+- Prefer official documentation
+
+---
+
+# Security
+
+- Keep sensitive logic server-side
+- Validate and sanitize all inputs
+- Never expose secrets in code
+- Use environment variables for config
+
+---
+
+# Version Control
+
+- Make small, clear commits
+- Keep working directory clean
+- Do not commit:
+  - temporary files
+  - `.env` files
+
+- Respect project branching strategy
+
+---
+
+# Documentation
+
+- Update docs when:
+  - Architecture changes
+  - Patterns change
+  - Tasks are completed
+
+- Keep documentation aligned with code
+
+---
+
+# Anti-Patterns
+
+- Do not:
+  - Over-engineer solutions
+  - Introduce unapproved patterns
+  - Duplicate files instead of editing
+  - Assume outdated knowledge is correct
+  - Fabricate APIs or documentation

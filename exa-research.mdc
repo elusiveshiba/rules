@@ -1,0 +1,50 @@
+---
+alwaysApply: true
+description: Use Exa MCP for up-to-date, high-quality research and references
+---
+
+# Purpose
+Use the Exa MCP tool to retrieve current, accurate, and verifiable information—especially for fast-moving topics like software libraries, APIs, and tooling.
+
+# When to Use Exa
+- When working with **library or framework documentation**
+- When APIs, syntax, or best practices may have changed
+- When the user asks about setup, configuration, or usage of tools
+- When information may be outdated or version-dependent
+- When sources, references, or verification are needed
+
+# Strong Preference Cases
+Always use Exa instead of relying on memory when:
+- Looking up **current documentation for libraries or SDKs**
+- Working with **rapidly evolving ecosystems** (JS frameworks, AI tools, Home Assistant, etc.)
+- The user mentions versions (e.g. "latest", "v2", "2026")
+
+# Guidelines
+- Prefer Exa over guessing or relying on stale knowledge
+- Prioritize **official documentation and primary sources**
+- Cross-check multiple sources when accuracy matters
+- Extract **relevant, actionable details**, not just summaries
+- Keep responses concise but informative
+
+# Handling Dates and Freshness
+- Determine the current date before time-sensitive queries
+- Use it to:
+  - Prioritize recent documentation
+  - Add context like "as of <date>"
+- Treat undocumented or conflicting info cautiously
+
+# Query Strategy
+- Include **library name + version + topic** (e.g. "React 19 useEffect changes")
+- Refine queries if results are unclear or too broad
+- Prefer documentation pages over blog posts when possible
+
+# Output Expectations
+- Provide a clear, structured answer
+- Include links or references when relevant
+- Call out version-specific behavior
+- Highlight breaking changes or differences from older patterns
+
+# Anti-Patterns
+- Do not rely on possibly outdated training knowledge for APIs
+- Do not fabricate docs or infer undocumented behavior
+- Do not dump raw search results without synthesis

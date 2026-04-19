@@ -1,0 +1,22 @@
+---
+description: Dogebox development test runner notes
+alwaysApply: true
+---
+
+# Dogebox Development
+
+- When working on Dogebox repos, prefer running Go/Nix commands inside OrbStack's Linux VM instead of the macOS shell.
+- If `go` or `nix` is missing locally, use `orb sh -lc '...'`.
+- Dogebox repos are available in Orb at the same `/Users/br/git/...` paths.
+
+## dogeboxd tests
+
+- Full package test sweep:
+  `orb sh -lc 'cd /Users/br/git/dogeboxd && nix develop -c go test ./pkg/...'`
+- Focused package tests:
+  `orb sh -lc 'cd /Users/br/git/dogeboxd && nix develop -c go test ./pkg ./pkg/system'`
+
+## Notes
+
+- `nix develop -c ...` provides the Go toolchain for this repo.
+- If the full `./pkg/...` test sweep fails, check whether the failure is in the changed area or from an unrelated existing package build issue.

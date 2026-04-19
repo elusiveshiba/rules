@@ -158,6 +158,7 @@ Use before major implementations:
 - Under no circumstances create commits automatically
 - Do not stage, commit, or push any files unless the user explicitly requests it
 - If explicitly asked to commit, make small, clear commits
+- When writing commit messages, use the conventional commit standard
 - Keep working directory clean
 - Do not commit:
   - temporary files

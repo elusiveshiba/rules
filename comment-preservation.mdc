@@ -10,3 +10,7 @@ description: Preserve existing code comments and match surrounding comment style
 - Do not remove existing comments just because the surrounding code changed.
 - Reword comments only when needed to keep them accurate after the change.
 - In files that already use comments for structure or explanation, keep new or modified code commented to match the surrounding style.
+- If a refactor replaces or deletes a commented code path, preserve the comment's intent in the new code path when that context is still relevant.
+- "Keep the change set minimal" does not justify dropping comments; comment preservation takes priority over diff size cleanup.
+- Before finishing any non-trivial edit, do a comment-preservation pass on touched files and restore any lost explanatory comments.
+- Only remove a comment when the comment is no longer true and its intent is genuinely obsolete after the change.

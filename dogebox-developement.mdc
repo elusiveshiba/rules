@@ -16,7 +16,38 @@ alwaysApply: true
 - Focused package tests:
   `orb sh -lc 'cd /Users/br/git/dogeboxd && nix develop -c go test ./pkg ./pkg/system'`
 
+## dogeboxd validation workflow
+
+- When working in `pkg/web`, prefer the smallest relevant Orb/Nix check first:
+  `orb sh -lc 'cd /Users/br/git/dogeboxd && nix develop -c go test ./pkg/web'`
+- If the failure looks like a format string or other static-analysis issue, also run:
+  `orb sh -lc 'cd /Users/br/git/dogeboxd && nix develop -c go vet ./pkg/web'`
+- After a focused fix passes, rerun the broader package sweep:
+  `orb sh -lc 'cd /Users/br/git/dogeboxd && nix develop -c go test ./pkg/...'`
+
 ## Notes
 
 - `nix develop -c ...` provides the Go toolchain for this repo.
+- `make test` only covers `./test`; it does not validate `./pkg/...`.
 - If the full `./pkg/...` test sweep fails, check whether the failure is in the changed area or from an unrelated existing package build issue.
+
+## PR descriptions
+
+- When asked to write Dogebox PR descriptions, use this format:
+  `### <user-facing headline>`
+  blank line
+  `<1 short paragraph explaining why the change matters>`
+  blank line
+  `### New features`
+  blank line
+  `* <feature bullet>`
+  `* <feature bullet>`
+  blank line
+  `**<Backend/Frontend PR>** - [Owner/repo#123](https://github.com/Owner/repo/pull/123)`
+
+- Prefer a plain-English headline focused on the visible outcome, not the implementation.
+- Keep the paragraph to 1-2 sentences explaining the benefit or behavioral change.
+- Use `### New features` even when the PR is mostly fixes or behavior changes.
+- Feature bullets should be concise, concrete, and phrased as outcomes.
+- For paired `dpanel`/`dogeboxd` work, include the matching counterpart PR link.
+- provide the description as an md file in /tmp/

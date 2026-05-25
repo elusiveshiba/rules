@@ -14,6 +14,7 @@ Apply these rules to ALL coding, refactoring, debugging, and architecture tasks 
 - Stay **focused on the task** - avoid scope creep
 - Maintain a **clean, consistent, and secure** codebase
 - Optimize for **long-term readability over short-term speed**
+- Try to **fix things at the cause**, not the symptom.
 
 ---
 
